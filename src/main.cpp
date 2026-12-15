@@ -3,51 +3,68 @@
 void process_input(GLFWwindow *window);
 void framebuffer_size_callback(GLFWwindow *window, int width, int height);
 
-const float ASPECT_RATIO = 4.0 / 3.0;
-const unsigned int SCREEN_WIDTH = 1024;
-const unsigned int SCREEN_HEIGHT = (unsigned int)(SCREEN_WIDTH / ASPECT_RATIO);
+struct Engine {
+    GLFWwindow *window;
 
-int main() {
-    glfwInit();
+    const double ASPECT_RATIO = 4.0 / 3.0;
+    const unsigned int SCREEN_WIDTH = 1024;
+    const unsigned int SCREEN_HEIGHT =
+        (unsigned int)(SCREEN_WIDTH / ASPECT_RATIO);
 
-    // Force OpenGL 4.6
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
-    glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
+    Engine() {
+
+        if (!glfwInit()) {
+            std::cerr << "Failed to initiate!\n";
+            glfwTerminate();
+            std::exit(EXIT_FAILURE);
+        }
+
+        // Force OpenGL 4.6
+        glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
+        glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 6);
+        glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
 
 #ifdef __APPLE__
-    glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
+        glfwWindowHint(GLFW_OPENGL_FORWARD_COMPAT, GL_TRUE);
 #endif
 
-    GLFWwindow *window;
-    window = glfwCreateWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Tiny Waterfall",
-                              NULL, NULL);
+        window = glfwCreateWindow(SCREEN_WIDTH, SCREEN_HEIGHT, "Tiny Waterfall",
+                                  NULL, NULL);
+        if (window == NULL) {
+            std::cerr << "Failed to create GLFW window\n";
+            glfwTerminate();
+            std::exit(EXIT_FAILURE);
+        }
 
-    std::cout << "Width " << SCREEN_WIDTH << "\n";
-    std::cout << "Height " << SCREEN_HEIGHT << "\n";
+        glfwMakeContextCurrent(window);
+        glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
-    if (window == NULL) {
-        std::cout << "Failed to create GLFW window\n";
-        glfwTerminate();
-        return -1;
+        glfwSwapInterval(1); // Vsync
+
+        if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
+            std::cerr << "Failed to initiate GLAD\n";
+            glfwTerminate();
+            std::exit(EXIT_FAILURE);
+        }
     }
 
-    glfwMakeContextCurrent(window);
-    glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
-
-    if (!gladLoadGLLoader((GLADloadproc)glfwGetProcAddress)) {
-        std::cout << "Failed to initiate GLAD\n";
-        glfwTerminate();
-        return -1;
-    }
-
-    while (!glfwWindowShouldClose(window)) {
+    void run_frame() {
         process_input(window);
 
         glClearColor(0.60f, 0.95f, 0.85f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
+    }
+};
 
+int main() {
+
+    Engine engine;
+
+    while (!glfwWindowShouldClose(engine.window)) {
+        engine.run_frame();
+
+        glfwSwapBuffers(engine.window);
         glfwPollEvents();
-        glfwSwapBuffers(window);
     }
 
     glfwTerminate();

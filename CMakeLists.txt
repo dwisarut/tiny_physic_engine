@@ -10,6 +10,8 @@ add_executable(tiny_waterfall
     src/main.cpp
     src/config.h
     src/glad.c
+    src/shader.h
+    src/sphere.h
 )
 
 target_include_directories(tiny_waterfall PRIVATE dependencies)
