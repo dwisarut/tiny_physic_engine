@@ -1,0 +1,12 @@
+#pragma once
+
+#include <glad/glad.h>
+#include <GLFW/glfw3.h>
+#include <glm/glm.hpp>
+
+#include <cmath>
+#include <format>
+#include <iostream>
+#include <vector>
+
+#define PI 3.142
