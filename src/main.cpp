@@ -65,7 +65,7 @@ int main() {
 
     Circle circle;
     std::vector<glm::vec3> vertices =
-        circle.drawCircle(glm::vec3(0, 0, 0), 0.3, 4);
+        circle.drawCircle(glm::vec3(0, 0, 0), 0.2, 12);
 
     Shader ourShader("../src/shader.vert", "../src/shader.frag");
 
