@@ -48,10 +48,13 @@ struct Engine {
         }
     }
 
-    void run_frame() {
+    void run_frame(Shader &ourShader) {
         process_input(window);
 
         glClearColor(0.60f, 0.95f, 0.85f, 1.0f);
+        glClear(GL_COLOR_BUFFER_BIT);
+
+        ourShader.use();
         glClear(GL_COLOR_BUFFER_BIT);
     }
 };
@@ -60,8 +63,30 @@ int main() {
 
     Engine engine;
 
+    Circle circle;
+    std::vector<glm::vec3> vertices =
+        circle.drawCircle(glm::vec3(0, 0, 0), 0.3, 4);
+
+    Shader ourShader("../src/shader.vert", "../src/shader.frag");
+
+    unsigned VBO, VAO;
+    glGenVertexArrays(1, &VAO);
+    glGenBuffers(1, &VBO);
+
+    glBindVertexArray(VAO);
+    glBindBuffer(GL_ARRAY_BUFFER, VBO);
+    glBufferData(GL_ARRAY_BUFFER, sizeof(glm::vec3) * vertices.size(),
+                 &vertices[0], GL_STATIC_DRAW);
+
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 3 * sizeof(float),
+                          (void *)0);
+    glEnableVertexAttribArray(0);
+
     while (!glfwWindowShouldClose(engine.window)) {
-        engine.run_frame();
+        engine.run_frame(ourShader);
+
+        glBindVertexArray(VAO);
+        glDrawArrays(GL_TRIANGLE_FAN, 0, vertices.size());
 
         glfwSwapBuffers(engine.window);
         glfwPollEvents();
