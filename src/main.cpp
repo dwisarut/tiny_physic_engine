@@ -64,11 +64,12 @@ int main() {
 
     Circle circle;
     glm::vec3 p0 = glm::vec3(0, 0, 0);
-    std::vector<glm::vec3> vertices = circle.drawCircle(p0, 10.0, 12);
+    float r = 2.0;
+    std::vector<glm::vec3> vertices = circle.drawCircle(p0, r, 12);
 
     Gravity g;
     Ball ball;
-    ball.radius = 10.0;
+    ball.radius = r;
     ball.center_pos = glm::vec3(0, 384 - ball.radius, 0);
 
     Shader ourShader("../src/shader.vert", "../src/shader.frag");
