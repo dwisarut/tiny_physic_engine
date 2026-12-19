@@ -63,8 +63,8 @@ int main() {
     Engine engine;
 
     Circle circle;
-    std::vector<glm::vec3> vertices =
-        circle.drawCircle(glm::vec3(0, 0, 0), 10.0, 12);
+    glm::vec3 p0 = glm::vec3(0, 384, 0);
+    std::vector<glm::vec3> vertices = circle.drawCircle(p0, 10.0, 12);
 
     Gravity g;
     Ball ball;
@@ -91,12 +91,17 @@ int main() {
         float t1 = glfwGetTime();
         double delta = t1 - t0;
         g.freefall_calculation(ball, delta);
+        auto ground = g.adaptive_height(p0, -384.0f);
+        g.check_bound(ball, ground);
         engine.run_frame(ourShader);
+
+        std::cout << ball.center_pos << std::endl;
 
         // Projection
         glm::mat4 view = glm::mat4(1.0f);
         glm::mat4 proj = glm::mat4(1.0f);
         // proj = glm::perspective(glm::radians(45.0f), AR_TEST, 0.1f, 100.0f);
+        // Perspective is for 3D, 2D can use ortho view just fine
         proj = glm::ortho(-512.0f, 512.0f, -384.0f, 384.0f, 0.1f, 100.0f);
         view = glm::translate(view, glm::vec3(0.0f, 0.0f, -1.0f));
 

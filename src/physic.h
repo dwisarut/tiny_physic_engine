@@ -13,7 +13,7 @@ class Gravity {
   public:
     Gravity() {}
 
-    float g = 9.81;
+    float g = 981; // 9.81 * 100 pixel per second squared
     float v = 0.0;
     float terminal_v = 60.0f;
 
@@ -21,6 +21,22 @@ class Gravity {
         object.center_pos.y += v * delta;
         v += -g * delta;
     };
+
+    void check_bound(Ball &object, float ground_lv) {
+        if (object.center_pos.y - object.radius <= ground_lv) {
+            object.center_pos.y = ground_lv + object.radius;
+            v = 0.0f;
+        }
+    }
+
+    float adaptive_height(glm::vec3 p0, float ground_lv) {
+        float res;
+        if (p0.y > 0)
+            res = ground_lv - p0.y;
+        else
+            res = ground_lv + p0.y;
+        return res;
+    }
 };
 
 class Collision {};
