@@ -63,13 +63,13 @@ int main() {
     Engine engine;
 
     Circle circle;
-    glm::vec3 p0 = glm::vec3(0, 384, 0);
+    glm::vec3 p0 = glm::vec3(0, 0, 0);
     std::vector<glm::vec3> vertices = circle.drawCircle(p0, 10.0, 12);
 
     Gravity g;
     Ball ball;
-    ball.center_pos = glm::vec3(0, 0, 0);
     ball.radius = 10.0;
+    ball.center_pos = glm::vec3(0, 384 - ball.radius, 0);
 
     Shader ourShader("../src/shader.vert", "../src/shader.frag");
 
@@ -91,8 +91,8 @@ int main() {
         float t1 = glfwGetTime();
         double delta = t1 - t0;
         g.freefall_calculation(ball, delta);
-        auto ground = g.adaptive_height(p0, -384.0f);
-        g.check_bound(ball, ground);
+        g.check_bound(ball, -384.0f);
+
         engine.run_frame(ourShader);
 
         std::cout << ball.center_pos << std::endl;

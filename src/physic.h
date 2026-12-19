@@ -28,15 +28,6 @@ class Gravity {
             v = 0.0f;
         }
     }
-
-    float adaptive_height(glm::vec3 p0, float ground_lv) {
-        float res;
-        if (p0.y > 0)
-            res = ground_lv - p0.y;
-        else
-            res = ground_lv + p0.y;
-        return res;
-    }
 };
 
 class Collision {};
