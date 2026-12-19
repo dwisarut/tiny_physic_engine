@@ -55,7 +55,6 @@ struct Engine {
         glClear(GL_COLOR_BUFFER_BIT);
 
         ourShader.use();
-        glClear(GL_COLOR_BUFFER_BIT);
     }
 };
 
@@ -65,7 +64,12 @@ int main() {
 
     Circle circle;
     std::vector<glm::vec3> vertices =
-        circle.drawCircle(glm::vec3(0, 0, 0), 0.2, 12);
+        circle.drawCircle(glm::vec3(0, 0, 0), 10.0, 12);
+
+    Gravity g;
+    Ball ball;
+    ball.center_pos = glm::vec3(0, 0, 0);
+    ball.radius = 10.0;
 
     Shader ourShader("../src/shader.vert", "../src/shader.frag");
 
@@ -82,11 +86,31 @@ int main() {
                           (void *)0);
     glEnableVertexAttribArray(0);
 
+    float t0 = glfwGetTime();
     while (!glfwWindowShouldClose(engine.window)) {
+        float t1 = glfwGetTime();
+        double delta = t1 - t0;
+        g.freefall_calculation(ball, delta);
         engine.run_frame(ourShader);
+
+        // Projection
+        glm::mat4 view = glm::mat4(1.0f);
+        glm::mat4 proj = glm::mat4(1.0f);
+        // proj = glm::perspective(glm::radians(45.0f), AR_TEST, 0.1f, 100.0f);
+        proj = glm::ortho(-512.0f, 512.0f, -384.0f, 384.0f, 0.1f, 100.0f);
+        view = glm::translate(view, glm::vec3(0.0f, 0.0f, -1.0f));
+
+        ourShader.setMat4("proj", proj);
+        ourShader.setMat4("view", view);
+
+        glm::mat4 model = glm::mat4(1.0f);
+        model = glm::translate(model, ball.center_pos);
+        ourShader.setMat4("model", model);
 
         glBindVertexArray(VAO);
         glDrawArrays(GL_TRIANGLE_FAN, 0, vertices.size());
+
+        t0 = t1;
 
         glfwSwapBuffers(engine.window);
         glfwPollEvents();

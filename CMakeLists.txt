@@ -14,6 +14,7 @@ add_executable(tiny_waterfall
     src/circular.h
     src/shader.frag
     src/shader.vert
+    src/physic.h
 )
 
 target_include_directories(tiny_waterfall PRIVATE dependencies)
