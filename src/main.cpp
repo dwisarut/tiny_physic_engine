@@ -72,12 +72,14 @@ int main() {
     balls[0].radius = r;
     balls[1].radius = r;
     balls[2].radius = r;
-    balls[0].center_pos = glm::vec3(0, 384 - balls[0].radius, 0);
-    balls[1].center_pos = glm::vec3(-100, 384 - balls[1].radius, 0);
-    balls[2].center_pos = glm::vec3(100, 384 - balls[2].radius, 0);
-    balls[0].v = 0.0f;
-    balls[1].v = 0.0f;
-    balls[2].v = 0.0f;
+
+    float init1 = 364 - balls[0].radius;
+    float init2 = 384 - balls[1].radius;
+    float init3 = 344 - balls[2].radius;
+
+    balls[0].center_pos = glm::vec3(0, init1, 0);
+    balls[1].center_pos = glm::vec3(-100, init2, 0);
+    balls[2].center_pos = glm::vec3(100, init3, 0);
 
     Shader ourShader("../src/shader.vert", "../src/shader.frag");
 
@@ -100,6 +102,8 @@ int main() {
         double delta = t1 - t0;
 
         for (int i = 0; i < balls.size(); i++) {
+            // if (balls[i].kinetic_e > 0) {
+            // } else {}
             g.freefall_calculation(balls[i], delta);
             g.check_bound(balls[i], -384.0f);
         }

@@ -20,15 +20,18 @@ class Sphere {
 };
 
 class Circle {
+    using vec3 = glm::vec3;
+    using array_vec3 = std::vector<glm::vec3>;
+
   public:
     Circle() {}
     // ppq = Polygon per Quarter, a number of triangle per each quarter
 
-    std::vector<glm::vec3> drawCircle(glm::vec3 center, float radius, int ppq) {
+    array_vec3 drawCircle(vec3 center, float radius, int ppq) {
         quarter = 90.0f;
         each_angle = quarter / ppq;
 
-        std::vector<glm::vec3> vertices;
+        array_vec3 vertices;
 
         vertices.push_back(center);
 
@@ -37,7 +40,7 @@ class Circle {
             float x = center.x + (radius * std::cos(angle));
             float y = center.y + (radius * std::sin(angle));
 
-            vertices.push_back(glm::vec3(x, y, 0));
+            vertices.push_back(vec3(x, y, 0));
         }
 
         vertices.push_back(vertices[1]);

@@ -15,6 +15,7 @@ add_executable(tiny_waterfall
     src/shader.frag
     src/shader.vert
     src/physic.h
+    src/rectangular.h
 )
 
 target_include_directories(tiny_waterfall PRIVATE dependencies)
