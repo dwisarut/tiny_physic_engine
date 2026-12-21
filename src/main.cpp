@@ -64,13 +64,20 @@ int main() {
 
     Circle circle;
     glm::vec3 p0 = glm::vec3(0, 0, 0);
-    float r = 2.0;
+    float r = 10.0;
     std::vector<glm::vec3> vertices = circle.drawCircle(p0, r, 12);
 
     Gravity g;
-    Ball ball;
-    ball.radius = r;
-    ball.center_pos = glm::vec3(0, 384 - ball.radius, 0);
+    std::vector<Ball> balls(3);
+    balls[0].radius = r;
+    balls[1].radius = r;
+    balls[2].radius = r;
+    balls[0].center_pos = glm::vec3(0, 384 - balls[0].radius, 0);
+    balls[1].center_pos = glm::vec3(-100, 384 - balls[1].radius, 0);
+    balls[2].center_pos = glm::vec3(100, 384 - balls[2].radius, 0);
+    balls[0].v = 0.0f;
+    balls[1].v = 0.0f;
+    balls[2].v = 0.0f;
 
     Shader ourShader("../src/shader.vert", "../src/shader.frag");
 
@@ -87,16 +94,18 @@ int main() {
                           (void *)0);
     glEnableVertexAttribArray(0);
 
-    float t0 = glfwGetTime();
+    double t0 = glfwGetTime();
     while (!glfwWindowShouldClose(engine.window)) {
-        float t1 = glfwGetTime();
+        double t1 = glfwGetTime();
         double delta = t1 - t0;
-        g.freefall_calculation(ball, delta);
-        g.check_bound(ball, -384.0f);
 
+        for (int i = 0; i < balls.size(); i++) {
+            g.freefall_calculation(balls[i], delta);
+            g.check_bound(balls[i], -384.0f);
+        }
         engine.run_frame(ourShader);
 
-        std::cout << ball.center_pos << std::endl;
+        // std::cout << ball.center_pos << std::endl;
 
         // Projection
         glm::mat4 view = glm::mat4(1.0f);
@@ -109,13 +118,14 @@ int main() {
         ourShader.setMat4("proj", proj);
         ourShader.setMat4("view", view);
 
-        glm::mat4 model = glm::mat4(1.0f);
-        model = glm::translate(model, ball.center_pos);
-        ourShader.setMat4("model", model);
-
         glBindVertexArray(VAO);
-        glDrawArrays(GL_TRIANGLE_FAN, 0, vertices.size());
+        for (int i = 0; i < balls.size(); i++) {
+            glm::mat4 model = glm::mat4(1.0f);
+            model = glm::translate(model, balls[i].center_pos);
+            ourShader.setMat4("model", model);
 
+            glDrawArrays(GL_TRIANGLE_FAN, 0, vertices.size());
+        }
         t0 = t1;
 
         glfwSwapBuffers(engine.window);
