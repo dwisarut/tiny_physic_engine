@@ -28,12 +28,12 @@ class Gravity {
     float check_bound(Ball &object, float ground_lv, float max_pe) {
         if (object.center_pos.y - object.radius <= ground_lv &&
             object.potential_e == -max_pe) {
-            max_pe = std::exp(max_pe);
-        }
-    }
 
-    float max_potential_energy(Ball &object, float init_pos, float ground_lv) {
-        return object.m * (init_pos - ground_lv) * g;
+            if (max_pe > 10)
+                max_pe = 0.5 * max_pe;
+            else
+                max_pe = 0;
+        }
     }
 };
 
@@ -44,13 +44,15 @@ class Collision {
     void restitution(Ball &object, double delta, float ground_lv,
                      float max_pe) {
         object.v = 0.0f;
-        if (object.potential_e == 0.0 and max_pe > 0) {
+        if (object.potential_e == 0.0 && max_pe > 0) {
             object.center_pos.y += object.v * delta;
             object.v += g * delta;
 
-            object.kinetic_e -= (object.v * object.v) / 2;
+            object.potential_e +=
+                object.m * g * (object.center_pos.y - ground_lv);
         } else {
             object.center_pos.y = ground_lv + object.radius;
+            object.v = 0;
         }
     }
 
