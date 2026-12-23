@@ -1,12 +1,12 @@
 cmake_minimum_required(VERSION 4.4.3)
-project(tiny_waterfall VERSION 1.0.0)
+project(tiny_physic_engine VERSION 1.0.0)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(OpenGL REQUIRED)
 
-add_executable(tiny_waterfall
+add_executable(tiny_physic_engine
     src/main.cpp
     src/config.h
     src/glad.c
@@ -17,5 +17,5 @@ add_executable(tiny_waterfall
     src/physic.h
 )
 
-target_include_directories(tiny_waterfall PRIVATE dependencies)
-target_link_libraries(tiny_waterfall glfw3 OpenGL::GL)
+target_include_directories(tiny_physic_engine PRIVATE dependencies)
+target_link_libraries(tiny_physic_engine glfw3 OpenGL::GL)
